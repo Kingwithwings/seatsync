@@ -40,17 +40,33 @@ public class SecurityConfig {
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers(
-                    "/api/auth/register",
-                    "/api/auth/login"
-                )
-                
-                
-                .permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/movies/**").permitAll()
-                .requestMatchers("/api/admin/**")
-.hasRole("ADMIN") 
-                .anyRequest().authenticated())
+
+    .requestMatchers(
+        HttpMethod.POST,
+        "/api/auth/register",
+        "/api/auth/login"
+    ).permitAll()
+
+    .requestMatchers(
+        HttpMethod.GET,
+        "/api/movies",
+        "/api/movies/**",
+         "/api/theatres",
+    "/api/theatres/**"
+    ).permitAll()
+
+    .requestMatchers(
+        HttpMethod.POST,
+        "/api/movies",
+            "/api/theatres"
+
+    ).hasRole("ADMIN")
+
+    .requestMatchers("/api/admin/**")
+    .hasRole("ADMIN")
+
+    .anyRequest().authenticated()
+)
 
             .formLogin(form -> form.disable())
 

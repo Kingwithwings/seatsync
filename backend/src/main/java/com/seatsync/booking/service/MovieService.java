@@ -8,7 +8,7 @@ import com.seatsync.booking.dto.MovieRequestDTO;
 import com.seatsync.booking.dto.MovieResponseDTO;
 import com.seatsync.booking.entity.Movie;
 import com.seatsync.booking.repository.MovieRepository;
-import java.util.Optional;
+
 import java.util.List;
 
 @Service
