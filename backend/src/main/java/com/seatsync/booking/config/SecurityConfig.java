@@ -49,16 +49,20 @@ public class SecurityConfig {
 
     .requestMatchers(
         HttpMethod.GET,
-        "/api/movies",
         "/api/movies/**",
-         "/api/theatres",
-    "/api/theatres/**"
+    "/api/theatres/**",
+    "/api/screens/**",
+    "/api/seats/**",
+    "/api/shows/**"
     ).permitAll()
 
     .requestMatchers(
         HttpMethod.POST,
         "/api/movies",
-            "/api/theatres"
+            "/api/theatres",
+            "/api/screens",
+            "/api/seats",
+             "/api/shows"
 
     ).hasRole("ADMIN")
 

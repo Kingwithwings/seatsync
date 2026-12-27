@@ -3,10 +3,11 @@ package com.seatsync.booking.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-
+import com.seatsync.booking.dto.ScreenResponseDTO;
 import com.seatsync.booking.dto.TheatreRequestDTO;
 
 import com.seatsync.booking.dto.TheatreResponseDTO;
+import com.seatsync.booking.service.ScreenService;
 import com.seatsync.booking.service.TheatreService;
 
 import jakarta.validation.Valid;
@@ -19,6 +20,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 
 @RestController
@@ -26,9 +29,11 @@ import java.util.List;
 public class TheatreController {
 
     private final TheatreService theatreService;
+    private final ScreenService screenService;
 
-    public TheatreController(TheatreService theatreService){
+    public TheatreController(TheatreService theatreService,ScreenService screenService){
         this.theatreService = theatreService;
+        this.screenService = screenService;
     }
     
      @PostMapping
@@ -51,6 +56,12 @@ public class TheatreController {
 
         return ResponseEntity.ok(theatreService.getTheatreById(id));
     }
+
+    @GetMapping("{theatreId}/screens")
+    public ResponseEntity<List<ScreenResponseDTO>> getScreensByTheatreId(@PathVariable Long theatreId) {
+        return ResponseEntity.ok(screenService.getScreensByTheatreId(theatreId));
+    }
+    
 }
     
 
