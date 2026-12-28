@@ -13,6 +13,8 @@ import org.springframework.boot.web.servlet.FilterRegistrationBean;
 
 import com.seatsync.booking.security.JwtAuthenticationFilter;
 
+import jakarta.servlet.DispatcherType;
+
 @Configuration
 public class SecurityConfig {
 
@@ -39,7 +41,11 @@ public class SecurityConfig {
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 
-            .authorizeHttpRequests(auth -> auth
+           .authorizeHttpRequests(auth -> auth
+
+    .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+
+    // Your existing authorization rules
 
     .requestMatchers(
         HttpMethod.POST,

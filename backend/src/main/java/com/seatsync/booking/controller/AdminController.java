@@ -9,21 +9,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 
 @RestController
-@RequestMapping("/admin")
+@RequestMapping("/api/admin")
 public class AdminController {
 
-    @GetMapping("test")
-    public String getMethodName() {
-        return "admin acess granted";
+    @GetMapping("/test")
+    public String testAdmin() {
+        return "Admin access granted";
     }
-
-    @PostMapping("movies")
-    public String postMethodName(@RequestBody String entity) {
-        //TODO: process POST request
-        
-        return entity;
-    }
-    
-   
-    
 }

@@ -26,9 +26,9 @@ public class Seat {
 @Column(nullable = false)
 private SeatType seatType;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "screen_id", nullable = false)
-    private Screen screen_id;
+   @ManyToOne(fetch = FetchType.LAZY, optional = false)
+@JoinColumn(name = "screen_id", nullable = false)
+private Screen screen;
 
     public Seat() {
     }
@@ -36,7 +36,7 @@ private SeatType seatType;
     public Seat(String seatNumber, SeatType seatType, Screen screen) {
         this.seatNumber = seatNumber;
         this.seatType = seatType;
-        this.screen_id = screen;
+        this.screen = screen;
     }
 
     public Long getId() {
@@ -64,11 +64,11 @@ private SeatType seatType;
     }
 
     public Screen getScreen() {
-        return screen_id;
+        return screen;
     }
 
     public void setScreen(Screen screen) {
-        this.screen_id = screen;
+        this.screen= screen;
     }
 
     

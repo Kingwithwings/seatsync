@@ -1,35 +1,28 @@
-package com.seatsync.booking.controller;
+ package com.seatsync.booking.controller;
 
-import com.seatsync.booking.service.ShowService;
+import java.util.List;
+
+import jakarta.validation.Valid;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.seatsync.booking.dto.MovieRequestDTO;
 import com.seatsync.booking.dto.MovieResponseDTO;
 import com.seatsync.booking.dto.ShowResponseDTO;
 import com.seatsync.booking.service.MovieService;
-
-import jakarta.validation.Valid;
-
-import java.util.List;
-
-
-
+import com.seatsync.booking.service.ShowService;
 
 @RestController
 @RequestMapping("/api/movies")
 public class MovieController {
 
-    private final ShowService showService;
     private final MovieService movieService;
+    private final ShowService showService;
 
-    public MovieController(MovieService movieService, ShowService showService) {
+    public MovieController(MovieService movieService,
+                           ShowService showService) {
         this.movieService = movieService;
         this.showService = showService;
     }
@@ -44,7 +37,6 @@ public class MovieController {
 
     @GetMapping
     public ResponseEntity<List<MovieResponseDTO>> getAllMovies() {
-
         return ResponseEntity.ok(movieService.getAllMovies());
     }
 
@@ -56,8 +48,10 @@ public class MovieController {
     }
 
     @GetMapping("/{movieId}/shows")
-    public ResponseEntity<List<ShowResponseDTO>> getShowsByMovieId(Long movieId) {
-        return ResponseEntity.ok(showService.getShowsByMovieId(movieId));
+    public ResponseEntity<List<ShowResponseDTO>> getShowsByMovieId(
+            @PathVariable("movieId") Long movieId) {
+
+        return ResponseEntity.ok(
+                showService.getShowsByMovieId(movieId));
     }
-    
 }

@@ -15,8 +15,9 @@ public class MovieRequestDTO {
     private String description;
 
    
-    @NotNull@Positive
-    private int durationMinutes; // in minutes
+   @NotNull
+@Positive
+private Integer durationMinutes;
      
    @NotBlank
     private String genre;
@@ -30,11 +31,11 @@ public class MovieRequestDTO {
     public MovieRequestDTO() {
     }
 
-    public MovieRequestDTO(String title, String description,  int duration, String genre, String language, LocalDate releaseDate) {
+    public MovieRequestDTO(String title, String description,  Integer durationMinutes, String genre, String language, LocalDate releaseDate) {
         this.title = title;
         this.description = description;
        
-        this.durationMinutes = duration;
+        this.durationMinutes = durationMinutes;
         this.genre = genre;
         this.language = language;
         this.releaseDate = releaseDate;
@@ -57,13 +58,13 @@ public class MovieRequestDTO {
         this.description = description;
     }
 
-    public int getDurationMinutes() {
-        return durationMinutes;
-    }
+   public Integer getDurationMinutes() {
+    return durationMinutes;
+}
 
-    public void setDurationMinutes(int durationMinutes) {
-        this.durationMinutes = durationMinutes;
-    }
+public void setDurationMinutes(Integer durationMinutes) {
+    this.durationMinutes = durationMinutes;
+}
 
     public String getGenre() {
         return genre;
